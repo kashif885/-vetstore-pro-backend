@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const { getInvoices, getInvoice, createInvoice, receivePayment, refundInvoice, voidInvoice } = require('../controllers/invoiceController');
+const { protect } = require('../middleware/authMiddleware');
+router.use(protect);
+router.route('/').get(getInvoices).post(createInvoice);
+router.route('/:id').get(getInvoice);
+router.post('/:id/payment', receivePayment);
+router.post('/:id/refund',  refundInvoice);
+router.post('/:id/void',    voidInvoice);
+module.exports = router;

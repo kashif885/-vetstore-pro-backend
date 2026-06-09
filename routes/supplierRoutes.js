@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const { getSuppliers, createSupplier, updateSupplier, deleteSupplier, getPurchaseOrders, createPurchaseOrder, receivePurchaseOrder, cancelPurchaseOrder } = require('../controllers/supplierController');
+const { protect } = require('../middleware/authMiddleware');
+router.use(protect);
+router.route('/').get(getSuppliers).post(createSupplier);
+router.route('/:id').put(updateSupplier).delete(deleteSupplier);
+router.get('/:supplierId/orders', getPurchaseOrders);
+router.post('/:supplierId/orders', createPurchaseOrder);
+router.get('/orders/all', getPurchaseOrders);
+router.post('/orders/:id/receive', receivePurchaseOrder);
+router.post('/orders/:id/cancel',  cancelPurchaseOrder);
+module.exports = router;

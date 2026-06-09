@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { getPatients, getPatient, createPatient, updatePatient, deletePatient, addAllergen, removeAllergen } = require('../controllers/patientController');
+const { protect } = require('../middleware/authMiddleware');
+router.use(protect);
+router.route('/').get(getPatients).post(createPatient);
+router.route('/:id').get(getPatient).put(updatePatient).delete(deletePatient);
+router.route('/:id/allergies').post(addAllergen);
+router.route('/:id/allergies/:allergyId').delete(removeAllergen);
+module.exports = router;
